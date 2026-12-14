@@ -1,8 +1,8 @@
 /* EVORA service worker — same-origin app files are served from cache instantly,
    then refreshed in the background (stale-while-revalidate). Bump VER to force an update. */
-const VER = 'evora-v4';
+const VER = 'evora-v5';
 const SHELL = ['/', '/movies', '/tv', '/live', '/sports', '/search', '/play', '/player',
-  'script.js', 'api.js', 'config.js', 'boot.js', 'pages.js', 'style.css', 'theme-dark.css',
+  'script.js', 'api.js', 'config.js', 'boot.js', 'pages.js', 'style.css', 'theme-dark.css', 'renaissance.css',
   'evora-mark.png', 'evora-icon.png', 'evora-logo.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VER).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));

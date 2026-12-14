@@ -1,0 +1,17 @@
+/* 16th-century minimalism: chiaroscuro umber, ivory, old gold, Garamond */
+:root,:root[data-theme]{--wt-ink:#EFE6D2!important;--wt-ink-2:#C9BDA4!important;--wt-ink-3:#9A8E78!important;
+--wt-snow:#16120E!important;--wt-pearl:#1E1913!important;--wt-mist:#262018!important;--wt-fog:#30281E!important;
+--wt-line:#41372A!important;--wt-ice:#C2A062!important;--wt-ice-deep:#D8B978!important;--wt-ice-soft:#C2A06226!important;--wt-ice-glow:transparent!important;
+--l-bg:#16120E!important;--l-fg:#EFE6D2!important;--l-accent:#C2A062!important;--l-glow:transparent!important;--l-line:#41372A!important;
+--pm-magenta-hover:#D8B978!important;--pm-magenta-dim-2:#C2A06240!important;
+--wt-r:4px!important;--wt-r-sm:2px!important;--pm-radius-lg:4px!important;--pm-radius-md:3px!important;--pm-radius-sm:2px!important;--pm-radius-pill:2px!important;
+--wt-shadow:none!important;--pm-shadow-sm:none!important;--pm-shadow-md:none!important;--pm-shadow-lg:none!important;--pm-shadow-glow:none!important;--pm-glass-blur:none!important;--pm-glass-bg:#1E1913!important;--wt-stripe-bg:none!important}
+html{background:#16120E!important;scroll-behavior:auto!important}
+body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,p,a,span,div,li,label{font-family:"EB Garamond",Garamond,Georgia,serif!important}
+h1,h2,h3,.section-title,.row-title{font-weight:500!important;letter-spacing:.01em!important;text-transform:none!important}
+/* speed: no blur, shadows or long motion */
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;text-shadow:none!important;transition-duration:.08s!important;transition-delay:0s!important}
+*:not([class*="spin"]):not([class*="load"]){animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
+.wt-rv{opacity:1!important;transform:none!important}
+.channel-card,.ott-card,.hsm-card,.smo-card,.fixture-card,.hc-card{border-radius:3px!important;border:1px solid #41372A!important}
+:focus-visible{outline:2px solid #C2A062!important;outline-offset:2px}
