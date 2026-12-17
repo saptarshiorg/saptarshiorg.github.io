@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Evora Khel +</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20208%22%3E%3Cpath%20d%3D%22M86.0%20161.8%20L111.5%20206.8%20L271.8%20206.0%20L246.2%20160.2Z%20M43.2%2081.8%20L68.5%20127.0%20L229.2%20126.2%20L204.0%2080.5%20L53.8%2080.0Z%20M398.2%201.0%20L335.0%201.5%20L261.2%20119.0%20L257.0%20130.5%20L285.2%20184.0%20L290.5%20179.2%20L398.8%203.5Z%20M0.8%202.2%20L26.5%2047.2%20L187.5%2046.5%20L163.2%201.0Z%22%20fill%3D%22%231de9b6%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -375,13 +375,184 @@ nav button[data-t=other][aria-expanded=true]::after{transform:rotate(-135deg);ma
 #osm button.on{background:linear-gradient(90deg,#1de9b6,#19b9e8);color:#031b16;font-weight:700}
 #osm button.on i{color:#031b16}
 </style>
+<style id="mobile">
+/* ---- hamburger + More dropdown (desktop design; the phone bottom sheet below reuses it) ---- */
+#hbg{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;padding:0;border:1px solid #ffffff22;background:linear-gradient(145deg,#ffffff14,#ffffff06);backdrop-filter:blur(8px);color:var(--tx);transition:border-color .2s,background .25s,color .2s,box-shadow .25s}
+#hbg .hl{display:block;position:relative;width:18px;height:14px}
+#hbg .hl i{position:absolute;left:0;height:2px;border-radius:2px;background:currentColor;transition:transform .32s cubic-bezier(.3,.8,.3,1),opacity .2s,width .3s}
+#hbg .hl i:nth-child(1){top:0;width:18px}#hbg .hl i:nth-child(2){top:6px;width:12px}#hbg .hl i:nth-child(3){top:12px;width:18px}
+#hbg:hover{border-color:#1de9b6aa;color:#1de9b6;box-shadow:0 0 0 4px #1de9b61a}
+#hbg:hover .hl i:nth-child(2){width:18px}
+#hbg.on{background:linear-gradient(135deg,#1de9b6,#19b9e8);border-color:transparent;color:#031b16}
+#hbg[aria-expanded="true"]{background:linear-gradient(135deg,#1de9b6,#19b9e8);border-color:transparent;color:#031b16;box-shadow:0 0 0 4px #1de9b622}
+#hbg[aria-expanded="true"] .hl i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+#hbg[aria-expanded="true"] .hl i:nth-child(2){opacity:0;width:0}
+#hbg[aria-expanded="true"] .hl i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+#more{top:calc(100% + 10px);right:2vw;min-width:244px;padding:8px;gap:2px;border:1px solid #1de9b633;border-radius:18px;background:linear-gradient(180deg,#10252af7,#0a1719f8);backdrop-filter:blur(18px);box-shadow:0 26px 54px #000c;transform-origin:top right;animation:mdrop .24s cubic-bezier(.2,.8,.2,1)}
+#more::before{content:"";position:absolute;top:-7px;right:17px;width:12px;height:12px;background:#10252a;border-left:1px solid #1de9b633;border-top:1px solid #1de9b633;transform:rotate(45deg)}
+#more .mh{padding:8px 12px 6px;font:700 10.5px/1 Outfit,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
+#more button{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border-radius:12px;font-size:13.5px;font-weight:500;color:#dff3efd0;background:none;text-align:left;transition:background .18s,color .18s,transform .18s}
+#more button .mi{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#ffffff0d;color:#1de9b6;transition:background .18s,color .18s}
+#more button .mi svg{width:17px;height:17px}
+#more button::after{content:"\203A";margin-left:auto;font-size:18px;line-height:1;opacity:0;transform:translateX(-4px);transition:opacity .18s,transform .18s}
+#more button:hover{background:#1de9b614;color:#fff}
+#more button:hover .mi{background:#1de9b630}
+#more button:hover::after{opacity:.7;transform:none}
+#more button.on{background:linear-gradient(90deg,#1de9b6,#19b9e8);color:#031b16;font-weight:700}
+#more button.on .mi{background:#031b1626;color:#031b16}
+@keyframes mdrop{from{opacity:0;transform:translateY(-6px) scale(.96)}}
+/* ================= MOBILE VIEW (phones + short landscape screens) ================= */
+#bnav{display:none}
+@media (max-width:900px),(max-height:480px) and (orientation:landscape){
+ html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+ body{font-size:14px;padding-bottom:calc(64px + env(safe-area-inset-bottom));overscroll-behavior-y:none}
+ body.pon{padding-bottom:0}
+ button{-webkit-tap-highlight-color:transparent}
+ /* top bar: logo only, the menu moves to the bottom bar */
+ header{gap:10px;padding:max(8px,env(safe-area-inset-top)) 14px 8px;background:linear-gradient(#061012e8,#06101200)}
+ header.sc{background:#061012f0}
+ header nav,#hbg,.free{display:none!important}
+ body>header .logo{flex-direction:row;align-items:center;gap:9px}
+ body>header .logo .mk{width:32px}
+ body>header .logo .lt{align-items:flex-start;gap:3px}
+ body>header .logo b{font-size:19px}
+ body>header .logo .pm{font-size:7px;letter-spacing:.42em}
+ /* bottom tab bar */
+ #bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:stretch;gap:2px;padding:6px 6px max(6px,env(safe-area-inset-bottom));background:#0a1618f4;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid #1de9b624}
+ body.pon #bnav{display:none}
+ #bnav button{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px 5px;border-radius:12px;color:#8fa9a5;font:600 10px/1.1 Outfit,system-ui,sans-serif;letter-spacing:.01em;border:0;background:none;white-space:nowrap;transition:color .2s,background .2s}
+ #bnav button svg{width:22px;height:22px;flex:none}
+ #bnav button.on{color:#1de9b6;background:#1de9b614}
+ #bnav button.on::before{content:"";position:absolute;top:-7px;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:#1de9b6}
+ #bnav .lb{position:absolute;top:1px;left:calc(50% + 6px);min-width:16px;padding:0 4px;border-radius:99px;background:var(--live);color:#fff;font:700 9.5px/16px Outfit;font-style:normal;text-align:center}
+ #bnav .lb[hidden]{display:none}
+ /* More sheet (same #more, shown as a bottom sheet) */
+ #more{position:fixed;left:0;right:0;top:auto;bottom:calc(60px + env(safe-area-inset-bottom));z-index:29;min-width:0;max-height:62vh;overflow:auto;padding:14px 12px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:0;border-top:1px solid #1de9b633;border-radius:20px 20px 0 0;background:#0b1719fa;box-shadow:0 -18px 40px #000a;animation:mup .22s cubic-bezier(.2,.7,.2,1)}
+ #more[hidden]{display:none}
+ #more button{display:flex;align-items:center;gap:8px;padding:13px 14px;border-radius:12px;background:#ffffff0d;font-size:13.5px;font-weight:600;text-align:left;color:#dff3efcc}
+ #more button.on{background:linear-gradient(90deg,#1de9b6,#19b9e8);color:#031b16}
+ #more button .mi{width:30px;height:30px}
+ #more::before,#more button::after{display:none}
+ #more .mh{grid-column:1/-1;padding:2px 6px 4px}
+ #more button{padding:9px 10px 9px 9px;gap:10px}
+ #more .mo{display:flex}
+ #more button[hidden],#bnav button[hidden]{display:none!important}
+ #more button[data-t=auction]{color:#f5c542;border:1px solid #f5c54255;background:linear-gradient(135deg,#f5c54222,#b8860b1f)}
+ #more button[data-t=auction].on{background:linear-gradient(135deg,#ffe08a,#f5c542 55%,#c9962b);color:#2a1a00;border-color:transparent}
+ @keyframes mup{from{transform:translateY(24px);opacity:0}}
+ /* banner */
+ .hv{height:clamp(310px,100vw,440px)}
+ .sl2{padding:0 16px 40px}
+ .sl2::before{background:linear-gradient(0deg,#061012 2%,#061012dc 30%,#06101200 66%),linear-gradient(180deg,#061012c0 0%,#06101200 22%),var(--bi) 55% 18%/cover no-repeat}
+ .ct{max-width:100%;gap:8px}
+ .sl2 h2{font-size:19px}
+ .ser{font-size:11px}
+ .go.sm{height:38px;padding:0 24px;font-size:13.5px}
+ .tc.fg img{width:44px;height:29px}
+ .dots{right:16px;bottom:12px}
+ .dots i{width:14px}.dots i.on{width:26px}
+ /* rails */
+ section{padding:20px 14px 0;scroll-margin-top:56px}
+ .hd{gap:8px;margin-bottom:4px}
+ .hd h3,body.home .hd h3{font-size:17px}
+ .hd .sp,.chip,.lvt{font-size:12px}
+ .rw{margin:0 -14px}
+ .row{gap:10px;padding:6px 14px 14px;scroll-snap-type:x mandatory;scroll-padding-left:14px;-webkit-overflow-scrolling:touch}
+ .c,body.home .c{width:min(70vw,270px)}
+ .ch{width:min(44vw,180px)}
+ .tile,body.home .tile{width:min(44vw,184px);height:134px}
+ .spc{width:min(42vw,170px);height:92px}
+ .inf b,body.home .inf b{font-size:14px}
+ .inf span,body.home .inf span{font-size:12px}
+ .row.wrap{gap:10px;padding:6px 14px 14px;margin:0}
+ .row.wrap .c,.row.wrap .ch{width:calc(50% - 5px);max-width:none}
+ .c:hover .top,.tile:hover{transform:none;box-shadow:none}
+ .msg{padding:28px 18px;font-size:13.5px}
+ footer{padding:22px 14px 8px;font-size:12px}
+ /* auction corner */
+ .aucb{margin:6px 14px 18px;padding:14px;gap:12px}
+ .auct h2{font-size:19px}.auct p{font-size:12.5px}
+ /* player */
+ .pb{gap:8px;padding:max(8px,env(safe-area-inset-top)) 10px 24px}
+ #x,.pbi{width:38px;height:38px}
+ .pb h4{font-size:14px}
+ .pbrand{display:none}
+ #svs{position:absolute;top:calc(max(8px,env(safe-area-inset-top)) + 48px);left:0;right:0;z-index:6;padding:0 10px}
+ .svp{padding:6px 14px;font-size:12px}
+ #spk{align-items:flex-end;padding:0}
+ .spb{width:100%;max-height:90vh;border-radius:18px 18px 0 0}
+ .sph{aspect-ratio:16/9;min-height:150px}
+ .spm{left:16px;right:16px}
+}
+@media (max-height:480px) and (orientation:landscape){
+ #bnav button span{display:none}
+ #bnav button{padding:8px 2px}
+ body{padding-bottom:calc(46px + env(safe-area-inset-bottom))}
+ #more{bottom:calc(44px + env(safe-area-inset-bottom));grid-template-columns:repeat(4,minmax(0,1fr))}
+ .hv{height:clamp(230px,56vh,320px)}
+}
+@media (min-width:901px) and (min-height:481px){#more .mo{display:none}}
+@media (hover:none){.c:hover .top,.tile:hover,.spc:hover{transform:none;box-shadow:none}}
+
+@media (max-width:900px),(max-height:480px) and (orientation:landscape){
+ html,body{max-width:100%;overflow-x:hidden}
+ .nv{display:none!important}
+ img,video,iframe,svg{max-width:100%}
+ #more button{font-size:13px;line-height:1.25;min-height:48px;overflow-wrap:anywhere}
+ #bnav button{font-size:clamp(9px,2.5vw,11px)}
+}
+@media (min-width:600px) and (max-width:900px){
+ body.mob-ok section,section{padding-left:20px;padding-right:20px}
+ .rw{margin:0 -20px}.row{padding-left:20px;padding-right:20px;scroll-padding-left:20px}
+ .c,body.home .c{width:300px}.ch{width:200px}.tile,body.home .tile{width:210px;height:150px}.spc{width:190px;height:100px}
+ .hv{height:clamp(340px,52vw,460px)}.sl2{padding:0 24px 46px}.sl2 h2{font-size:24px}
+ header{padding-left:20px;padding-right:20px}
+ #more{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #bnav{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}
+ .row.wrap .c,.row.wrap .ch{width:calc(33.333% - 7px)}
+}
+@media (max-width:359px){
+ header{padding-left:10px;padding-right:10px}
+ body>header .logo b{font-size:16px}body>header .logo .mk{width:26px}body>header .logo .pm{font-size:6px}
+ #bnav{padding-left:2px;padding-right:2px;gap:0}
+ #bnav button{padding:6px 0 5px}#bnav button svg{width:20px;height:20px}
+ #bnav .lb{left:calc(50% + 3px)}
+ section{padding-left:10px;padding-right:10px}.rw{margin:0 -10px}.row{padding-left:10px;padding-right:10px}
+ .c,body.home .c{width:78vw}.tile,body.home .tile{width:46vw}.spc{width:44vw;height:84px}.ch{width:46vw}
+ .hv{height:clamp(280px,100vw,340px)}.sl2{padding:0 12px 38px}.sl2 h2{font-size:17px}
+ .go.sm{height:36px;padding:0 20px;font-size:13px}
+ #more{padding:12px 8px 14px;gap:6px}
+ .aucb{margin-left:10px;margin-right:10px}
+}
+@media (min-width:430px) and (max-width:599px){
+ .c,body.home .c{width:min(64vw,290px)}
+}
+</style>
+<style id="pcmenu">
+nav .lc{display:inline-block;min-width:18px;margin-left:6px;padding:0 5px;border-radius:99px;background:var(--live);color:#fff;font:700 11px/18px Outfit,sans-serif;text-align:center;vertical-align:1px}
+nav .lc[hidden]{display:none}
+#hbg .hl{background:none;box-shadow:none;border:0}
+/* PC menu: two-column tile panel */
+@media (min-width:901px) and (min-height:481px){
+#more{display:grid;grid-template-columns:repeat(2,168px);gap:10px;padding:14px;min-width:0;border-radius:22px}
+#more[hidden]{display:none}
+#more .mh{grid-column:1/-1;padding:2px 4px}
+#more button{flex-direction:column;align-items:flex-start;gap:10px;padding:14px;border:1px solid #ffffff14;border-radius:16px;background:#ffffff08;font-size:14px;font-weight:600}
+#more button .mi{width:40px;height:40px;border-radius:12px}
+#more button .mi svg{width:20px;height:20px}
+#more button::after{display:none}
+#more button:hover{transform:translateY(-2px);border-color:#1de9b688}
+}
+</style>
 </head><body>
 <header>
 <a class="logo" href="#" aria-label="Evora Khel +"><svg class="mk" viewBox="0 0 400 208" aria-hidden="true"><path d="M86.0 161.8 L111.5 206.8 L271.8 206.0 L246.2 160.2Z M43.2 81.8 L68.5 127.0 L229.2 126.2 L204.0 80.5 L53.8 80.0Z M398.2 1.0 L335.0 1.5 L261.2 119.0 L257.0 130.5 L285.2 184.0 L290.5 179.2 L398.8 3.5Z M0.8 2.2 L26.5 47.2 L187.5 46.5 L163.2 1.0Z" fill="#1de9b6"/></svg><span class="lt"><b>EVORA <em class="kh">KHEL</em> <span>+</span></b><em class="pm">PREMIUM</em></span></a>
 <nav id="nav"></nav>
-<button type="button" id="hbg" aria-label="Menu" aria-expanded="false" aria-controls="more">&#9776;</button>
+<button type="button" id="hbg" aria-label="Menu" aria-expanded="false" aria-controls="more"><span class="hl"><i></i><i></i><i></i></span></button>
 <div id="more" hidden></div>
 </header>
+<div id="bnav" role="navigation" aria-label="Main navigation"><button type="button" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></button><button type="button" data-t="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.6 7.6a6.2 6.2 0 000 8.8M16.4 7.6a6.2 6.2 0 010 8.8M4.6 4.6a10.4 10.4 0 000 14.8M19.4 4.6a10.4 10.4 0 010 14.8"/></svg><span>Live</span><em class="lb" hidden></em></button><button type="button" data-t="cricket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 6.6c3.4 2.6 3.4 8.2 0 10.8M18.4 6.6c-3.4 2.6-3.4 8.2 0 10.8"/></svg><span>Cricket</span></button><button type="button" data-t="football"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8l3.4 2.5-1.3 4H9.9l-1.3-4zM12 8V3.2M15.4 10.5L20 9M14.1 14.5l2.8 3.9M9.9 14.5l-2.8 3.9M8.6 10.5L4 9"/></svg><span>Football</span></button><button type="button" data-t="tv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 3l4 4 4-4"/></svg><span>KHEL TV+</span></button><button type="button" id="bmore" aria-expanded="false" aria-controls="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg><span>More</span></button></div>
+
 <div class="hero" id="hero"></div>
 <main id="main"><div class="msg">Loading matches…</div></main>
 <footer>Evora Khel +. Streams are provided by third parties.<br><span id="tzn"></span></footer>
@@ -5191,7 +5362,50 @@ FANCODE_JSON:'https://raw.githubusercontent.com/kajju027/Fancode-Events-Json/ref
 SONYLIV_API:'https://raw.githubusercontent.com/kajju027/SonyLiv-Events-Json/refs/heads/main/sonyliv.json',
 WILLOW_APIS:['https://sonujson-v6.pages.dev/Data/willow.json'],
 WILLOW_PROXIES:['','https://api.allorigins.win/raw?url=','https://corsproxy.io/?'],
-IPTV_PLAYLIST:'https://iptv-org.github.io/iptv/index.country.m3u'};
+/* AUTO TV: which KHEL TV+ channel (from the sheet's LIVE CHANNELS) carries which match.
+   [match text regex, [channel-name regexes, best first]]. First rule that finds a channel in the sheet wins. Edit freely. */
+/* Who shows it in India, by ICC Full Member board (from the broadcaster table). Names are fuzzy-matched against the sheet's LIVE CHANNELS.
+   Order = priority. Streaming-only partners (JioHotstar, FanCode, Sony LIV, Prime) are kept so a channel of that name in the sheet is also found. */
+TV_BOARD:{
+ 'india':['star sports 1 hd','star sports 1','star sports','dd sports','jiohotstar'],
+ 'australia':['star sports 1 hd','star sports 1','star sports','jiohotstar','fox cricket','kayo','channel 7','7plus','seven'],
+ 'england':['sony sports ten 1','sony sports ten','sony sports','jiohotstar','sky sports cricket','sky sports','bbc'],
+ 'south africa':['star sports 1 hd','star sports 1','star sports','jiohotstar','supersport cricket','supersport','sabc'],
+ 'new zealand':['sony sports ten 1','sony sports ten','sony sports','fancode','prime video','tvnz','sky sport nz'],
+ 'pakistan':['sony sports ten 1','sony sports ten','sony sports','fancode','willow','a sports','ptv sports','ten sports','sky sports'],
+ 'sri lanka':['sony sports ten 1','sony sports ten','sony sports','sony liv','fancode','supreme tv','dialog tv','rupavahini'],
+ 'bangladesh':['fancode','star sports','jiohotstar','t sports','gtv','willow'],
+ 'west indies':['fancode','dd sports','willow','espn','rush sports','flow sports'],
+ 'zimbabwe':['fancode','willow','zbc','supersport'],'afghanistan':['fancode','eurosport','willow','rta sports','ariana'],'ireland':['fancode','willow','virgin media','premier sports']},
+/* franchise leagues / ICC events: India-side broadcasters first, then the global rights holders (Sky, Fox/Kayo, SuperSport, Willow, TNT...) from the global list. First matching rule wins. */
+TV_LEAGUE:[
+ [/\bicc\b|world cup|champions trophy|world test championship|\bwtc\b|asia cup/i,['star sports 1 hd','star sports 1','star sports','jiohotstar','sky sports cricket','sky sports','prime video','willow','supersport','ptv sports','ten sports','espn']],
+ [/\bipl\b|indian premier league|\bwpl\b|women'?s premier league/i,['star sports 1 hd','star sports 1','star sports','jiohotstar','dd sports','sky sports cricket','sky sports','fox cricket','kayo','willow','supersport','cricbuzz']],
+ [/big\s*bash|\bbbl\b|\bwbbl\b/i,['star sports 1 hd','star sports 1','star sports','jiohotstar','fox cricket','kayo','channel 7','7plus','sky sports','willow','supersport']],
+ [/the hundred|vitality/i,['sony sports ten 1','sony sports ten','sony sports','jiohotstar','sky sports cricket','sky sports','bbc','fox','willow','supersport']],
+ [/\bsa20\b/i,['star sports 1 hd','star sports 1','star sports','jiohotstar','zee','supersport cricket','supersport','sky sports','fox cricket','willow']],
+ [/\bilt20\b|international league t20|dp world ilt20/i,['zee','fancode','cricbuzz','tnt sports','fox','willow']],
+ [/\bcpl\b|caribbean premier/i,['star sports 1 hd','star sports','jiohotstar','fancode','rush sports','espn','tnt sports','fox','willow']],
+ [/\bpsl\b|pakistan super league/i,['fancode','willow','a sports','ptv sports','ten sports','sky sports','tapmad']],
+ [/\bmlc\b|major league cricket/i,['star sports 1 hd','star sports 1','star sports','jiohotstar','willow','tnt sports','fox cricket','seven','supersport']],
+ [/\bbpl\b|bangladesh premier/i,['fancode','t sports','gtv','willow','sky sports']],
+ [/\blpl\b|lanka premier/i,['star sports 1 hd','star sports','fancode','supreme tv','dialog tv','sky sports','fox cricket','willow']],
+ [/super smash/i,['fancode','tvnz','tnt sports','fox cricket','kayo','espn']]],
+/* channel names in the sheet are matched FUZZILY (typos, spacing, case: "Star Sportts 1", "StarSports1 HD" all count) */
+/* optional TV-guide JSON (set a URL to enable): [{title:'A vs B', channel:'Star Sports 1 HD'}] or {matches:[...]}; read on every refresh */
+/* football in India (Wikipedia "Sports broadcasting contracts in India"): competition -> channels. Streaming-only rights (La Liga, Serie A, Ligue 1) have no TV channel. */
+TV_FOOTBALL:[
+ [/world cup|\bfifa\b|wc qualif/i,['zee cinema','zee keralam','zee bangla','zee']],
+ [/champions league|\buefa\b|europa|conference league|super cup|\beuro\b|nations league/i,['sony sports ten 2','sony sports ten 1','sony sports ten','sony sports']],
+ [/premier league|\bepl\b/i,['star sports select 1 hd','star sports select 1','star sports select 2','star sports select','star sports 1 hd','star sports']],
+ [/bundesliga|fa cup|indian super league|\bisl\b|super cup india|i-?league|durand/i,['sony sports ten 2','sony sports ten 1','sony sports ten','sony sports','fancode']],
+ [/la\s*liga|laliga|carabao|efl cup|afc champions/i,['fancode']],
+ [/asian cup/i,['fancode','star sports']],
+ [/serie\s*a\b|ligue\s*1|saudi pro/i,[]], /* streaming-only in India: no TV channel */
+ [/\bmls\b|major league soccer/i,['eurosport']]],
+TV_FB_ANY:['sony sports ten 2','star sports select 1','sony sports ten 1','star sports 1','sony sports','star sports','zee'],
+TV_GUIDE:'',
+TV_ANY:['willow','star sports 1 hd','star sports 1','sony sports ten 1','sports18','sony sports','cricket','sports'],IPTV_PLAYLIST:'https://iptv-org.github.io/iptv/index.country.m3u'};
 window.FB='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#14272b"/><g transform="translate(10 20.5) scale(.11)"><path d="M86.0 161.8 L111.5 206.8 L271.8 206.0 L246.2 160.2Z M43.2 81.8 L68.5 127.0 L229.2 126.2 L204.0 80.5 L53.8 80.0Z M398.2 1.0 L335.0 1.5 L261.2 119.0 L257.0 130.5 L285.2 184.0 L290.5 179.2 L398.8 3.5Z M0.8 2.2 L26.5 47.2 L187.5 46.5 L163.2 1.0Z" fill="#1de9b6"/></g></svg>');
 var IST=19800000,M=[],CH=[],ATV=null,SHEET_OK=true,SIG='',UPD=null,ATQ='',AV=[],tab='home',hi=0,ht,PL=null,PT='',TPL=null,CUR=0,PE=0;
 function parseCSV(s){var rows=[],cur='',q=false,row=[];for(var i=0;i<s.length;i++){var c=s[i],n=s[i+1];
@@ -5231,6 +5445,71 @@ function loadChannels(){
    if(c){if(!c.servers.some(function(s){return s.url===u}))c.servers.push({url:u})}
    else out.push({name:r.channel_name,logo:r.icon_url,group:r.group||'Other',servers:[{url:u}]})});
   CH=out})}
+var TV_STOP=/^(?:sports?|hd|sd|live|tv|channel|india|premier|league|cricket|match|world|cup|series|trophy|test|odi|t20i?|the|and|women|men|men's|women's)$/i;
+/* fuzzy channel-name matching: lower-case, split letters/digits ("sports1"), squash repeated letters ("sportts"), allow 1-2 typos per word */
+function fzTok(x){x=String(x||'').toLowerCase().replace(/&/g,' and ').replace(/([a-z])(\d)/g,'$1 $2').replace(/(\d)([a-z])/g,'$1 $2');
+ return x.split(/[^a-z0-9]+/).filter(Boolean).map(function(w){return /\d/.test(w)?w:w.replace(/(.)\1+/g,'$1')})}
+function lev(a,b){if(a===b)return 0;var m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;var d=[],i,j;for(i=0;i<=m;i++){d[i]=[i]}for(j=0;j<=n;j++)d[0][j]=j;
+ for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function fzWord(t,w){if(t===w)return 1;if(/\d/.test(t)||/\d/.test(w))return 0;var k=Math.max(t.length,w.length),e=lev(t,w);
+ if(k>=4&&e<=1)return .9;if(k>=7&&e<=2)return .8;if(t.length>=4&&w.length>=t.length&&w.indexOf(t)===0)return .7;return 0}
+/* score 0..1 of a channel name against a target such as 'star sports 1 hd'; 0 when a required word is missing */
+function fzScore0(name,target){var nt=fzTok(name),tt=fzTok(target),tot=0;if(!nt.length||!tt.length)return 0;
+ for(var i=0;i<tt.length;i++){var best=0;for(var j=0;j<nt.length;j++){var v=fzWord(tt[i],nt[j]);if(v>best)best=v}
+  if(!best&&tt[i]==='hd')continue; /* HD is optional */
+  if(!best)return 0;tot+=best}
+ return tot/tt.length}
+function fzScore(name,target){var v=fzScore0(name,target);if(v)return v;
+ /* names written without spaces: "StarSports1 HD" */
+ var a=fzTok(name).join(''),b=fzTok(target).filter(function(x){return x!=='hd'}).join('');return b.length>4&&(a.indexOf(b)===0||(b.length>=8&&a.indexOf(b)>-1))?.85:0}
+function tvFz(name,target){return fzScore(name,target)>0}
+var GUIDE=[];
+function loadGuide(){var u=E.TV_GUIDE;if(!u)return Promise.resolve();var ps=E.WILLOW_PROXIES,i=0;
+ return (function nx(){if(i>=ps.length)return Promise.resolve();var p=ps[i++];return jget(p?p+encodeURIComponent(u):u).then(function(d){if(!d)return nx();
+  var a=Array.isArray(d)?d:(d.matches||d.events||d.data||d.guide||[]);
+  GUIDE=a.map(function(g){var t=g.title||g.match||g.name||g.event||g.event_name||'',c=g.channels||g.channel||g.tv||g.broadcaster||g.broadcasters||'';
+   c=(Array.isArray(c)?c:String(c).split(/[,;|]+/)).map(function(x){return String(x&&x.name||x).trim()}).filter(Boolean);
+   return {t:String(t),tm:vsTeams(t,t),ch:c}}).filter(function(g){return g.t&&g.ch.length})}).catch(function(){return nx()})})()}
+function guideFor(m){var out=[];GUIDE.forEach(function(g){var hit=false;
+  if(g.tm&&m.tm&&((sideEq(g.tm[0],m.tm[0])&&sideEq(g.tm[1],m.tm[1]))||(sideEq(g.tm[0],m.tm[1])&&sideEq(g.tm[1],m.tm[0]))))hit=true;
+  else{var a=fzTok(g.t).filter(function(x){return x.length>2&&x!=='vs'}),b=fzTok((m.title||'')+' '+(m.sub||'')).filter(function(x){return x.length>2});
+   hit=a.length>2&&a.every(function(x){return b.some(function(y){return x===y||(x.length>=6&&fzWord(x,y))})})}
+  if(hit)g.ch.forEach(function(c){if(out.indexOf(c)<0)out.push(c)})});return out}
+function tvPick(m){var txt=(m.title||'')+' '+(m.sub||'')+' '+(m.series||''),out=[],used={};
+ var take=function(target){var bi=-1,bs=0;CH.forEach(function(c,i){if(used[c.name]||!c.servers||!c.servers[0]||!c.servers[0].url)return;var sc=fzScore(c.name,target);
+   /* a leftover digit in the channel ("Star Sports 2") is a weaker match than the exact channel */
+   if(sc&&fzTok(c.name).some(function(w){return /^\d+$/.test(w)&&fzTok(target).indexOf(w)<0}))sc-=.15;if(sc>bs){bs=sc;bi=i}});
+  if(bi<0)return false;used[CH[bi].name]=1;out.push(CH[bi]);return true};
+ /* 0) channel named by the sheet (tv_channel column) or by the online TV guide: authoritative */
+ var ex=(m.tvch?String(m.tvch).split(/[,;|]+/):[]).concat(guideFor(m));ex.forEach(function(n){n=String(n).trim();if(n&&out.length<5)take(n)});
+ if(out.length)return out;
+ /* football: competition table */
+ if(m.sport==='Football'){var fl=null;E.TV_FOOTBALL.some(function(r){if(r[0].test(txt)){fl=r[1];return true}});
+  (fl||[]).forEach(function(t){if(out.length<5)take(t)});if(!out.length&&!fl)E.TV_FB_ANY.forEach(function(t){if(out.length<5)take(t)});return out.slice(0,5)}
+ /* 1) channel named after the match / tournament itself (e.g. a dedicated "IPL Auction" feed) */
+ CH.forEach(function(c){if(used[c.name]||!c.servers||!c.servers[0])return;var w=fzTok(c.name).filter(function(x){return x.length>2&&!TV_STOP.test(x)}),tx=fzTok(txt);
+  if(w.length&&w.every(function(x){return tx.some(function(y){return x===y||(x.length>=6&&fzWord(x,y))})})){used[c.name]=1;out.push(c)}});
+ /* 2) also on SonyLIV -> Sony channels first */
+ if((m.srcs||[]).indexOf('Sony LIV')>-1){take('sony sports ten 1')||take('sony sports')}
+ /* 3) broadcaster: league table for franchise leagues; otherwise stated host ("tour of X" / "in X") then the teams' boards (India first) */
+ var low=txt.toLowerCase(),cs=[],addC=function(c){if(c&&cs.indexOf(c)<0)cs.push(c)},lg=null;
+ E.TV_LEAGUE.some(function(r){if(r[0].test(txt)){lg=r[1];return true}});
+ if(lg)lg.forEach(function(t){if(out.length<5)take(t)});
+ else{var hm=/(?:tour of|\bin|hosted by|at)\s+(india|australia|england|south africa|new zealand|pakistan|sri lanka|bangladesh|west indies|zimbabwe|afghanistan|ireland)\b/.exec(low);if(hm)addC(hm[1]);
+  var pos=[];Object.keys(E.TV_BOARD).forEach(function(c){var x=new RegExp('\\b'+c+'\\b').exec(low);if(x)pos.push([c==='india'?-1:x.index,c])});
+  pos.sort(function(a,b){return a[0]-b[0]}).forEach(function(x){addC(x[1])});
+  cs.forEach(function(c){(E.TV_BOARD[c]||[]).forEach(function(t){if(out.length<5)take(t)})})}
+ /* 4) nothing matched: any cricket-capable sports channel from the sheet */
+ if(!out.length)E.TV_ANY.forEach(function(t){if(out.length<5)take(t)});
+ return out.slice(0,5)}
+/* runs on every refresh: drops old auto channels and re-attaches the best KHEL TV+ channels right after the Willow free server */
+function tvAuto(l){try{if(!CH.length)return l;var now=Date.now();l.forEach(function(m){if(!m.servers)return;m.servers=m.servers.filter(function(x){return !x.auto});
+  if(!m.tvch&&!guideFor(m).length&&m.sport!=='Football'&&((m.srcs||[]).indexOf('Willow')<0||m.sport!=='Cricket'))return;
+  if(!m.live&&m.t&&m.t-now>6*36e5)return;
+  var have={};m.servers.forEach(function(x){have[x.url]=1});var add=[];
+  tvPick(m).forEach(function(c){var u=c.servers[0].url;if(!have[u]){have[u]=1;add.push({text:c.name,url:u,src:'EVORA',star:true,auto:true})}});
+  if(!add.length)return;var at=m.servers.length;m.servers.forEach(function(x,i){if(x.text==='Willow Free Server')at=i+1});
+  m.servers=m.servers.slice(0,at).concat(add,m.servers.slice(at))})}catch(e){}return l}
 var WFREE='https://sonucdn-v6.pages.dev/channel/all',WNAMES=['Willow +','Willow ++','Willow Gold','Willow Gold +','Willow Khel'];
 function wget(){var u=E.WILLOW_APIS[0],ps=E.WILLOW_PROXIES,i=0;return (function nx(){if(i>=ps.length)return Promise.resolve(null);var p=ps[i++];return jget(p?p+encodeURIComponent(u):u).then(function(d){return d||nx()})})()}
 /* ── Cross-link: the same fixture from Sheet / FanCode / SonyLIV / Willow becomes ONE card with every server (EVORA rules) ── */
@@ -5257,7 +5536,7 @@ function mergeFixtures(list){var pri={'Matches':0,'FanCode':1,'Sony LIV':2,'Will
   if(!hit){res.push(m);return}
   if(hit.srcs.indexOf(m.src)<0)hit.srcs.push(m.src);
   m.servers.forEach(function(s){if(!hit.servers.some(function(y){return y.url===s.url}))hit.servers.push(s)});
-  if(m.series&&(!hit.series||(qual(m.series)&&!qual(hit.series))))hit.series=m.series;hit.live=hit.live||m.live;if(!hit.t&&m.t)hit.t=m.t;if(!hit.img&&m.img)hit.img=m.img});
+  if(m.tvch&&!hit.tvch)hit.tvch=m.tvch;if(m.series&&(!hit.series||(qual(m.series)&&!qual(hit.series))))hit.series=m.series;hit.live=hit.live||m.live;if(!hit.t&&m.t)hit.t=m.t;if(!hit.img&&m.img)hit.img=m.img});
  return res}
 var GEN=/^(?:(?:\d+(?:st|nd|rd|th)?|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\s+)?(?:match|t20i?|odi|test|game)(?:\s*(?:no\.?|#)?\s*\d+)?$|^(?:match|game)\s*(?:no\.?|#)?\s*\d+\b|^(?:qualifier|eliminator|final|semi[- ]?finals?|quarter[- ]?finals?|playoffs?|knockouts?|group\s*[a-z0-9]+)(?:\s*\d+)?$/i;
 function isGen(x){x=String(x||'').trim();return !x||GEN.test(x)}
@@ -5394,10 +5673,11 @@ function seriesSecs(list){var G=[],by={};
 /* IPL auction: KHEL TV+ Star Sports channels are added as sources (Star Sports 1 HD or look-alike first);
    if the sheet lists no IPL auction while the auction is on, one is added automatically */
 var AUC_START=Date.UTC(2026,11,16,5,30),AUC_END=Date.UTC(2026,11,16,18,30); /* 16 Dec 2026, 11:00 IST to midnight IST */
-function starSrv(){var o=[];CH.forEach(function(c){if(!/star\s*sports?/i.test(c.name||''))return;
-  var r=/star\s*sports?\s*1\s*hd/i.test(c.name)?0:/star\s*sports?\s*1\b/i.test(c.name)?1:/hd/i.test(c.name)?2:3;
-  c.servers.forEach(function(sv,i){if(sv&&sv.url)o.push({r:r,n:o.length,text:c.name+(c.servers.length>1?' '+(i+1):''),url:sv.url,src:'EVORA'})})});
- o.sort(function(a,b){return (a.r-b.r)||(a.n-b.n)});return o.map(function(x){return {text:x.text,url:x.url,src:x.src,star:true}})}
+function starSrv(){var o=[];CH.forEach(function(c){if(!tvFz(c.name||'','star sports'))return;
+  var r=tvFz(c.name,'star sports 1 hd')&&/hd/i.test(c.name)?0:tvFz(c.name,'star sports 1')?1:/hd/i.test(c.name)?2:3;
+  c.servers.forEach(function(sv,i){if(sv&&sv.url)o.push({r:r,n:o.length,ch:c.name,text:c.name+(c.servers.length>1?' '+(i+1):''),url:sv.url,src:'EVORA'})})});
+ o.sort(function(a,b){return (a.r-b.r)||(a.n-b.n)});var best=o.length?o[0].ch:'';  /* only the best Star channel, not all of them */
+ return o.filter(function(x){return x.ch===best}).map(function(x){return {text:x.text,url:x.url,src:x.src,star:true}})}
 function aucAuto(l){try{var st=starSrv(),now=Date.now(),ipl=function(m){return IPLRE.test((m.title||'')+' '+(m.series||'')+' '+(m.sub||''))},has=false;
   l.forEach(function(m){var k=kind(m);if((k==='Auction'||k==='Pre Auction')&&ipl(m)){if(k==='Auction')has=true;
    var seen={},add=st.filter(function(x){return x.url&&!seen[x.url]&&(seen[x.url]=1)}),rest=(m.servers||[]).filter(function(x){return !st.some(function(y){return y.url===x.url})});
@@ -5421,16 +5701,17 @@ function loadMatches(chW){
   ['','_2','_3','_4','_5'].forEach(function(s,i){var u=(r['btn_url'+s]||'').trim(),n=r['btn_text'+s]||'Server '+(i+1);
    if(!u||u==='#'){var c=CH.filter(function(c){return key(c.name)===key(n)})[0];u=c?c.servers[0].url:''}
    if(u&&u!=='#')sv.push({text:n,url:u,src:'EVORA'})});
-  out.push({src:'Matches',tm:smTeams(r),sport:sport(r.game),title:(function(a,b){return a&&b?a+' vs '+b:(a||b||r.details||r.game||'Event')})(r.team1_full_name||r.team1_code||'',r.team2_full_name||r.team2_code||''),sub:r.details||r.game||'',series:r.details||r.game||'',live:/live/.test(st)||(!st&&t&&t<=Date.now()),t:t,
+  out.push({src:'Matches',tvch:(r.tv_channel||r.tv||r.broadcaster||r.channel||'').trim(),tm:smTeams(r),sport:sport(r.game),title:(function(a,b){return a&&b?a+' vs '+b:(a||b||r.details||r.game||'Event')})(r.team1_full_name||r.team1_code||'',r.team2_full_name||r.team2_code||''),sub:r.details||r.game||'',series:r.details||r.game||'',live:/live/.test(st)||(!st&&t&&t<=Date.now()),t:t,
    l1:r.team1_icon_url,l2:r.team2_icon_url,n1:r.team1_code,n2:r.team2_code,img:r.banner_url||r.banner_image_url||'',servers:sv})})});
  var p4=wget().then(function(d){((d&&(d.Matches||d.matches))||[]).forEach(function(e){if(!e)return;var stl=String(e.status||'').trim().toLowerCase();if(/^(ended|completed|finished|over)$/.test(stl))return;
   var urls=[];(function w(o,n){if(o==null||n>5)return;if(typeof o==='string'){var u=o.trim();if(/^https?:\/\/\S+\.(m3u8|mpd)(\?|#|\/|$)/i.test(u)&&urls.indexOf(u)<0)urls.push(u)}else if(typeof o==='object')Object.keys(o).forEach(function(k){w(o[k],n+1)})})(e,0);
   var nm=String(e.event_name||'Match'),vs=nm.split(/\s+-\s+/).filter(function(x){return /\s(vs\.?|v)\s/i.test(x)})[0];
   out.push({src:'Willow',sport:'Cricket',title:vs||nm,sub:nm,series:serFrom(nm),live:stl==='live',t:sheetT(e.start_time||e.startTime||e.start||e.datetime||'')||plaus(sheetTime(e)),img:e.image,servers:[{text:'Willow Free Server',url:WFREE,src:'Willow'}].concat(urls.map(function(u,i){return{text:WNAMES[i]||'Willow '+(i+1),url:u,src:'Willow'}}))})})});
- function upd(){var l=fixSeries(safeMerge(iltName(out.slice())));pslName(l);iltName(l);aucAuto(l);l.sort(function(a,b){return (b.live-a.live)||((a.t||9e15)-(b.t||9e15))});l.forEach(function(m,i){m.id=i});M=l;
-  var sg=l.map(function(m){return m.id+m.title+m.live+m.servers.length+m.srcs.length}).join('|')+'#'+CH.length+SHEET_OK;if(sg===SIG)return;SIG=sg;if(!PL&&tab!=='alltv'&&tab!=='news')safeDraw()}
+ function upd(){var l=fixSeries(safeMerge(iltName(out.slice())));pslName(l);iltName(l);tvAuto(l);l.sort(function(a,b){return (b.live-a.live)||((a.t||9e15)-(b.t||9e15))});l.forEach(function(m,i){m.id=i});M=l;
+  var sg=l.map(function(m){return m.id+m.title+m.live+m.servers.length+m.srcs.length+m.servers.filter(function(x){return x.auto}).map(function(x){return x.text}).join()}).join('|')+'#'+CH.length+SHEET_OK;if(sg===SIG)return;SIG=sg;if(!PL&&tab!=='alltv'&&tab!=='news')safeDraw()}
  UPD=upd;
- return Promise.all([p1,p2,p3,p4].map(function(p){return p.catch(function(){}).then(function(){try{upd()}catch(e){}})}))}
+ var p5=loadGuide();
+ return Promise.all([p1,p2,p3,p4,p5].map(function(p){return p.catch(function(){}).then(function(){try{upd()}catch(e){}})}))}
 
 /* Indian cricket leagues / domestic competitions -> "Domestic" (leagues are T20) */
 var DOMRE=/\bipl\b|indian premier|\bwpl\b|women'?s premier league|mushtaq ali|\bsmat\b|ranji|vijay hazare|duleep|irani (?:cup|trophy)|deodhar|cooch behar|\bbcci\b/i,DOMT20=/\bipl\b|indian premier|\bwpl\b|premier league|mushtaq ali|\bsmat\b|t20|league/i;
@@ -5445,23 +5726,26 @@ var TABS={home:function(){return 1},live:function(m){return !!m.live},cricket:fu
 function catOf(m){var n=String(m.series||m.sub||m.title||''),q=qual(n),fl=flagsOf(m),
   t=boxLabel({name:n,sport:m.sport,l:[m],dom:domLabel(m),lg:leagueTitle(n,q,m.sport),fl:fl}).split(' | ')[1];return t||''}
 function spOf(m){return m.sport==='Other Sports'?(spName([m.series,m.sub,m.title].join(' '))||'Other Sports'):''}
-var NAV=[['home','Home'],['live','<span class="ld"></span>Live Now'],['auction','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13l-8.5 8.5a2.1 2.1 0 01-3-3L11 10"/><path d="M16 16l6-6"/><path d="M8 8l6-6"/><path d="M9 7l8 8"/><path d="M21 11l-8-8"/></svg>Auction Corner'],['cricket','Cricket','c'],['domestic','Domestic','c'],['international','International','c'],['leagues','Leagues','c'],['football','Football'],['other','Other Sports'],['fancode','FanCode','g'],['willow','Willow','g'],['sony','Sony LIV','g'],['tv','KHEL TV+'],['news','Sports News']];
+var NAV=[['home','Home'],['live','Live Now<span class="lc" hidden></span>'],['auction','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13l-8.5 8.5a2.1 2.1 0 01-3-3L11 10"/><path d="M16 16l6-6"/><path d="M8 8l6-6"/><path d="M9 7l8 8"/><path d="M21 11l-8-8"/></svg>Auction Corner'],['cricket','Cricket','c'],['domestic','Domestic','c'],['international','International','c'],['leagues','Leagues','c'],['football','Football'],['other','Other Sports'],['fancode','FanCode','g'],['willow','Willow','g'],['sony','Sony LIV','g'],['tv','KHEL TV+'],['news','Sports News']];
 function drawNav(){var n=$('#nav');
  if(!n.firstChild){var h='',g='';var inMenu=function(x){return ['fancode','willow','sony','news'].indexOf(x[0])>-1};
-  $('#more').innerHTML=NAV.filter(inMenu).map(function(x){return '<button data-t="'+x[0]+'">'+x[1]+'</button>'}).join('');
+  var BB=['home','live','cricket','football','tv'],MN={international:'Cricket Internationals',domestic:'Cricket Domestic',leagues:'Cricket Leagues',auction:'Auction Corner'},MO=['auction','international','domestic','leagues','other','fancode','willow','sony','news'],
+ I=function(p){return '<span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg></span>'},
+ MI={auction:'<path d="M14 13l-8.5 8.5a2.1 2.1 0 01-3-3L11 10M16 16l6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/>',international:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',domestic:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',leagues:'<path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3M12 14v4M8 21h8"/>',other:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',fancode:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/>',willow:'<path d="M14.5 3.5l6 6-9.8 9.8-3.5.6.6-3.5zM5 19l-2 2"/>',sony:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 21h8"/>',news:'<path d="M5 4h12v16H7a2 2 0 01-2-2zM17 8h3v10a2 2 0 01-2 2M8 8h6M8 12h6M8 16h4"/>'};
+ $('#more').innerHTML='<div class="mh">More</div>'+NAV.filter(function(x){return inMenu(x)||BB.indexOf(x[0])<0}).sort(function(a,b){return MO.indexOf(a[0])-MO.indexOf(b[0])}).map(function(x){return '<button data-t="'+x[0]+'"'+(inMenu(x)?'':' class="mo"')+'>'+(MI[x[0]]?I(MI[x[0]]):'')+'<span>'+(MN[x[0]]||x[1])+'</span></button>'}).join('');
   NAV.filter(function(x){return !inMenu(x)}).forEach(function(x){var k=x[2]||'';if(k!==g){if(g)h+='</span>';if(k)h+='<span class="ngp">';g=k}h+='<button data-t="'+x[0]+'">'+x[1]+'</button>'});if(g)h+='</span>';n.innerHTML=h+'<i id="ind"></i>'}
  /* Auction Corner only exists while auction / pre-auction shows are listed; it vanishes once they are gone */
- var ab=n.querySelector('button[data-t=auction]');if(ab){var has=M.some(TABS.auction);ab.hidden=!has;if(!has&&tab==='auction'){tab='home';document.body.classList.remove('auc')}}
- document.querySelectorAll('#nav button,#more button').forEach(function(b){b.classList.toggle('on',b.dataset.t===tab)});
- $('#hbg').classList.toggle('on',!!$('#more button.on'));
+ var has=M.some(TABS.auction);document.querySelectorAll('button[data-t=auction]').forEach(function(ab){ab.hidden=!has});if(!has&&tab==='auction'){tab='home';document.body.classList.remove('auc')}
+ document.querySelectorAll('#nav button,#more button,#bnav button[data-t]').forEach(function(b){b.classList.toggle('on',b.dataset.t===tab)});
+ $('#hbg').classList.toggle('on',!!$('#more button.on'));var bm=$('#bmore');if(bm)bm.classList.toggle('on',!!$('#more button.on'));var lc=M.filter(function(m){return m.live}).length,lbd=document.querySelector('#bnav .lb');document.querySelectorAll('#nav .lc').forEach(function(x){x.textContent=lc>99?'99+':lc;x.hidden=!lc});if(lbd){lbd.textContent=lc>99?'99+':lc;lbd.hidden=!lc}
  var ob=n.querySelector('button[data-t=other]');if(ob){var lb=OSP==='Other Sports'?'Other / Misc':(OSP||'Other Sports');if(ob.textContent!==lb)ob.textContent=lb;ob.setAttribute('aria-haspopup','true')}
  var a=n.querySelector('button.on'),i=$('#ind');if(i){if(a&&!a.closest('.ngp')){i.style.opacity=1;i.style.width=a.offsetWidth+'px';i.style.transform='translateX('+a.offsetLeft+'px)'}else i.style.opacity=0}}
 /* mouse wheel scrolls the nav bar sideways when it is wider than the screen */
 $('#nav')&&$('#nav').addEventListener('wheel',function(e){var n=e.currentTarget;if(n.scrollWidth>n.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){n.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
 document.addEventListener('click',function(e){var a=e.target.closest('a.logo');if(a){e.preventDefault();if(PL)return;tab='home';TA=1;draw();scrollTo(0,0)}});
 var TA=0;
-function menu(open){var m=$('#more'),b=$('#hbg');if(!m||!b)return;m.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false')}
-document.addEventListener('click',function(e){if(e.target.closest('#hbg'))menu($('#more').hidden);else menu(false)});
+function menu(open){var m=$('#more'),b=$('#hbg'),c=$('#bmore');if(!m||!b)return;m.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false');if(c)c.setAttribute('aria-expanded',open?'true':'false')}
+document.addEventListener('click',function(e){if(e.target.closest('#hbg,#bmore'))menu($('#more').hidden);else menu(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});
 function anim(){var m=$('#main'),h=$('#hero');m.classList.remove('anim');h.classList.remove('anim');
  document.querySelectorAll('#main .row').forEach(function(r){for(var i=0;i<14&&i<r.children.length;i++)r.children[i].style.setProperty('--i',i)});
@@ -5672,14 +5956,15 @@ function spOpen(o){if(!o||!o.servers||!o.servers.length)return;SPM=o;var e=docum
  if(!e){e=document.createElement('div');e.id='spk';document.body.appendChild(e)}
  var sub=(o.sub||'')+(o.t?(o.sub?' \u2022 ':'')+fmt(o.t):'');
  e.innerHTML='<div class="spb" role="dialog" aria-label="Choose a server"><div class="sph">'+(o.img?'<img src="'+esc(o.img)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'<button type="button" class="spx" data-spx="1" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="spm"><span class="spbd'+(o.live?' lv':'')+'">'+(o.live?'<i></i>Live now':'Upcoming')+'</span><h3>'+esc(o.title||'')+'</h3>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div></div>'
-  +'<div class="spl"><h5>Choose a server</h5><div class="spg">'+o.servers.map(function(x,i){return '<button type="button" class="sc" data-sp="'+i+'"><span class="si"><img src="'+srvMeta(o.servers,i).logo+'" alt=""></span><span class="st"><b>'+srvMeta(o.servers,i).n+'</b><small>'+esc(srvMeta(o.servers,i).src)+' \u00b7 tap to play</small></span><span class="sp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button>'}).join('')+'</div></div></div>';
+  +'<div class="spl"><h5>Choose a server</h5><div class="spg">'+o.servers.map(function(x,i){return '<button type="button" class="sc" data-sp="'+i+'"><span class="si"><img src="'+srvMeta(o.servers,i).logo+'" alt=""></span><span class="st"><b>'+srvMeta(o.servers,i).n+'</b><small>'+esc(srvMeta(o.servers,i).src)+' \u00b7 tap to play</small></span><span class="sp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button>'}).join('')+'</div>'+'</div></div>';
  e.classList.add('on')}
 document.addEventListener('click',function(ev){var e=document.getElementById('spk');if(!e||!e.classList.contains('on'))return;var t=ev.target;
  if(t===e||(t.closest&&t.closest('[data-spx]'))){ev.stopPropagation();spClose();return}
  var c=t.closest&&t.closest('[data-sp]');if(c&&e.contains(c)){ev.stopPropagation();var o=SPM;spClose();if(o)play(o.servers,o.title,+c.dataset.sp);return}
  if(e.contains(t))ev.stopPropagation()},true);
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&document.getElementById('spk')&&document.getElementById('spk').classList.contains('on')){spClose();ev.stopImmediatePropagation()}},true);
-function play(sv,title,at){FBT={};TRIED={};SNT++;PL=sv;PT=title;$('#pt').textContent=title;var pl=$('#pl');pl.classList.remove('ui-hide');pl.classList.add('on');document.body.classList.add('pon');load(at||0);try{svStrip()}catch(e){}}
+var CHN=0;
+function play(sv,title,at,chan){CHN=!!chan;FBT={};TRIED={};SNT++;PL=sv;PT=title;$('#pt').textContent=title;var pl=$('#pl');pl.classList.remove('ui-hide');pl.classList.add('on');document.body.classList.add('pon');load(at||0);try{svStrip()}catch(e){}}
 function sx4kDoc(url,title,emb){if(TPL===null){var el=$('#sx4k-player-src');TPL=el?el.textContent.replace(/<\\\/script/gi,'</script'):''}
  var wv=/; wv\)/i.test(navigator.userAgent),boot='window.SX4K_BOOT='+JSON.stringify({url:url,title:title||'',embed:true,webview:wv,emb:emb||''}).replace(/</g,'\\u003c')+';'+"(function(){var st=document.createElement('style');st.textContent='body.embed #title{display:none}body.embed #top{padding-top:max(62px,env(safe-area-inset-top))!important}';document.head.appendChild(st)})();"+EKUI;
  return TPL.replace('/*__SX4K_BOOT__*/',function(){return boot})}
@@ -5714,7 +5999,7 @@ function srvNext(){if(!PL||PL.length<2)return false;TRIED[CUR]=1;var n=-1,i,j;
 function autoFb(){var en=PL&&engs(PL[CUR]);if(!en||PE!==0||en.length<2||!en[1][2]||FBT[CUR])return false;FBT[CUR]=1;load(CUR,1);return true}
 /* servers are shown both as an always-visible row under the top bar and in the Servers popup, for every stream */
 function svStrip(){var e=$('#svs'),b=$('#svb');if(!e)return;
- if(!PL||!PL.length){e.hidden=true;e.innerHTML='';return}
+ if(!PL||!PL.length||CHN){e.hidden=true;e.innerHTML='';if(b)b.hidden=true;try{svClose()}catch(x){}return}
  e.hidden=false;e.innerHTML=PL.map(function(x,i){return '<button type="button" class="svp'+(i===CUR?' on':'')+'" data-s="'+i+'"><img class="svl" src="'+srvMeta(PL,i).logo+'" alt="">'+svName(i)+'</button>'}).join('');
  var a=e.querySelector('.on');if(a&&a.scrollIntoView)try{a.scrollIntoView({block:'nearest',inline:'nearest'})}catch(x){}
  if(b){b.hidden=false;$('#svn').textContent='Servers'}}
@@ -5769,8 +6054,8 @@ var EKUI="(function(){var d=document;function go(){var h=d.querySelector('.hs'),
 document.addEventListener('click',function(e){if(!e.target.closest('#sv,#svb'))svClose();var sl=e.target.closest('.sl2');if(sl&&!e.target.closest('button')&&!sl.classList.contains('on')){clearInterval(ht);show(+sl.dataset.i);return}var b=e.target.closest('button,i');if(!b)return;
  if(b.dataset.t){if(b.dataset.t===tab)return;tab=b.dataset.t;TA=1;draw();scrollTo(0,0)}
  else if(b.dataset.m!=null){var m=M[+b.dataset.m];if(m&&m.servers.length)spOpen({title:m.title,sub:m.series||m.sub||'',t:m.t,live:m.live,img:m.img||m.banner||'',servers:m.servers})}
- else if(b.dataset.c!=null){var c=CH[+b.dataset.c];if(c)spOpen({title:c.name,sub:c.group||'KHEL TV+',live:true,img:'',servers:c.servers.map(function(s,i){return{text:'Server '+(i+1),url:s.url,keys:s.keys,pid:s.pid,src:'EVORA'}})})}
- else if(b.dataset.v!=null){var a=AV[+b.dataset.v];if(a)spOpen({title:a.name,sub:'IPTV',live:true,img:'',servers:[{text:'Server 1',url:a.servers[0].url,src:'IPTV'}]})}
+ else if(b.dataset.c!=null){var c=CH[+b.dataset.c];if(c&&c.servers.length)play(c.servers.map(function(s,i){return{text:'Server '+(i+1),url:s.url,keys:s.keys,pid:s.pid,src:'EVORA'}}),c.name,0,true)}
+ else if(b.dataset.v!=null){var a=AV[+b.dataset.v];if(a)play([{text:'Server 1',url:a.servers[0].url,src:'IPTV'}],a.name,0,true)}
  else if(b.dataset.s!=null&&PL){svClose();TRIED={};load(+b.dataset.s)}
  else if(b.dataset.e!=null&&PL){svClose();load(CUR,+b.dataset.e)}
  else if(b.id==='svb')svToggle();
@@ -5788,6 +6073,8 @@ function run(){var chP=loadChannels().catch(function(){}).then(function(){try{if
 addEventListener('resize',function(){drawNav();place()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawNav);
 addEventListener('scroll',function(){$('header').classList.toggle('sc',scrollY>40)},{passive:true});
 (function(){var z=$('#tzn');if(z&&TZN)z.textContent='Match times are shown in your local time ('+TZN.replace(/_/g,' ')+')'})();
+(function(){var q=matchMedia('(max-width:900px),(max-height:480px) and (orientation:landscape)');function put(){var m=$('#more'),h=document.querySelector('body>header');if(!m||!h)return;if(q.matches){if(m.parentNode!==document.body)document.body.appendChild(m)}else if(m.parentNode!==h)h.appendChild(m);menu(false)}
+ put();(q.addEventListener?q.addEventListener('change',put):q.addListener(put))})();
 drawNav();run();setInterval(run,60000);
 })();
 </script></body></html>
