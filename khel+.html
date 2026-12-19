@@ -600,6 +600,19 @@ nav .lc[hidden]{display:none}
 #more button:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--gold) 53%,transparent)}
 }
 </style>
+<style id="comingsoon">
+.cs{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;min-height:56vh;padding:50px 20px 90px}
+.csl{position:relative;width:clamp(150px,38vw,230px);height:clamp(150px,38vw,230px);display:grid;place-items:center}
+.csl img{max-width:100%;max-height:100%;object-fit:contain;background:none;padding:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 0 1.5px #ffffffb8) drop-shadow(0 6px 18px #000a)}.csl::before{content:'';position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--gold) 26%,transparent),transparent);pointer-events:none}.csl>*{position:relative}
+.csl img:not([hidden])~.csf{display:none}
+.csf{display:block;width:100%;height:100%}
+.csf svg{width:100%;height:100%;color:var(--gold);filter:drop-shadow(0 0 26px color-mix(in srgb,var(--gold) 55%,transparent));opacity:.95}
+.cs h3{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;font:700 clamp(20px,4vw,28px)/1.2 Outfit,sans-serif}
+.cs h3 .flg{width:28px;height:19px;border-radius:3px;object-fit:cover;box-shadow:0 0 0 1px #ffffff40}
+.cs h3 .flb{padding:1px 6px;border-radius:4px;background:#ffffff26;font-size:11px;font-weight:700}
+.csb{padding:8px 24px;border-radius:99px;font-weight:700;font-size:14px;letter-spacing:.04em;background:color-mix(in srgb,var(--gold) 16%,var(--s2));color:color-mix(in srgb,var(--gold) 55%,#fff);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 34%,transparent)}
+.cs p{color:var(--mu);font-size:13.5px;max-width:340px}
+</style><style id="tclear">.tc:not(.fg){background:none!important;box-shadow:none!important;overflow:visible}.tc:not(.fg) img{filter:drop-shadow(0 0 1.5px #ffffff99) drop-shadow(0 4px 10px #000a);width:68px;height:68px}@media (max-width:900px){.tc:not(.fg) img{width:50px;height:50px}}</style><style id="lgclear">.lgo,.lgo.lg-d{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;filter:drop-shadow(0 0 1.5px #ffffffb8) drop-shadow(0 3px 8px #0008)!important}.lgo{height:56px;max-width:180px}@media (max-width:900px){.lgo{height:42px;max-width:130px}}</style>
 </head><body>
 <header>
 <a class="logo" href="#" aria-label="Evora Khel +"><svg class="mk" viewBox="0 0 400 208" aria-hidden="true"><path d="M86.0 161.8 L111.5 206.8 L271.8 206.0 L246.2 160.2Z M43.2 81.8 L68.5 127.0 L229.2 126.2 L204.0 80.5 L53.8 80.0Z M398.2 1.0 L335.0 1.5 L261.2 119.0 L257.0 130.5 L285.2 184.0 L290.5 179.2 L398.8 3.5Z M0.8 2.2 L26.5 47.2 L187.5 46.5 L163.2 1.0Z" fill="var(--gold)"/></svg><span class="lt"><b>EVORA <em class="kh">KHEL</em> <span>+</span></b><em class="pm">PREMIUM</em></span></a>
@@ -5565,7 +5578,22 @@ function tvPick(m){var txt=(m.title||'')+' '+(m.sub||'')+' '+(m.series||''),out=
  E.TV_GLOBAL.forEach(function(t){if(out.length<12)take(t)});more();
  return out.slice(0,12)}
 /* runs on every refresh: drops old auto channels and re-attaches the best KHEL TV+ channels right after the Willow free server */
-function tvAuto(l){try{if(!CH.length)return l;var now=Date.now();l.forEach(function(m){if(!m.servers)return;m.servers=m.servers.filter(function(x){return !x.auto});
+/* Star Sports 1 / 2 (KHEL TV+) only for India's HOME cricket series played in India, e.g. "Sri Lanka tour of India" */
+function indiaHome(m){if(m.sport!=='Cricket')return false;var a=[m.title,m.series,m.sub].join(' | ');
+ if(!/(^|\bv(s|ersus)?\.?\s+)(india|ind)\b|\b(india|ind)\s+(women\s+)?v(s|ersus)?\b/i.test(String(m.title||''))&&!(m.tm&&[].concat(m.tm[0]||[],m.tm[1]||[]).some(function(x){return /^(india|ind)\b/i.test(String(x).trim())})))return false;
+ if(/\bipl\b|premier league|\bwpl\b|asia cup|world cup|champions trophy|\bu-?19\b|\bu-?23\b|\ba team\b|emerging|\bindia a\b/i.test(a))return false;
+ if(/india(n|'s)?\s+(women\s+)?tour(s)?\s+of\b|india\s+(tour|in|vs\.?\s+\w+\s+in)\s+(?!india)/i.test(a)&&!/tour of india/i.test(a))return false;
+ return /tours?\s+of\s+india|\bin\s+india\b|\bto\s+india\b|india\s+home|home\s+series/i.test(a)}
+/* everything Star Sports holds rights to in India: IPL / WPL, ICC events, and India's home series */
+function starRights(m){if(m.sport!=='Cricket')return false;var a=[m.title,m.series,m.sub].join(' | ');
+ if(/\bipl\b|indian premier league|\bwpl\b|women'?s? premier league|ipl auction/i.test(a))return true;
+ if(/\bicc\b|(t20|odi|cricket|women'?s?)\s+world cup|champions trophy|world test championship|\bwtc\b/i.test(a)&&!/\bu-?19\b|qualifier|league 2|challenge league/i.test(a))return true;
+ return indiaHome(m)}
+function tvAuto(l){try{if(!CH.length)return l;var st=starSrv();l.forEach(function(m){if(!m.servers)return;m.servers=m.servers.filter(function(x){return !x.auto});
+  if(!st.length||!starRights(m))return;if(!m.live&&m.t&&m.t-Date.now()>6*36e5)return;
+  var have={};m.servers.forEach(function(x){have[x.url]=1});var add=[];st.forEach(function(c){if(!have[c.url]){have[c.url]=1;add.push({text:c.text,url:c.url,src:'EVORA',star:true,auto:true})}});
+  if(!add.length)return;var at=m.servers.length;m.servers.forEach(function(x,i){if(x.text==='Willow Free Server')at=i+1});
+  m.servers=m.servers.slice(0,at).concat(add,m.servers.slice(at))});return l;if(!CH.length)return l;var now=Date.now();l.forEach(function(m){if(!m.servers)return;m.servers=m.servers.filter(function(x){return !x.auto});
   if(!m.tvch&&!guideFor(m).length&&m.sport!=='Football'&&m.sport!=='Cricket')return;
   if(!m.live&&m.t&&m.t-now>6*36e5)return;
   var have={};m.servers.forEach(function(x){have[x.url]=1});var add=[];
@@ -5768,7 +5796,7 @@ function aucAuto(l){try{var st=starSrv(),now=Date.now(),ipl=function(m){return I
   l.forEach(function(m){var k=kind(m);if((k==='Auction'||k==='Pre Auction')&&ipl(m)){if(k==='Auction')has=true;
    var seen={},add=st.filter(function(x){return x.url&&!seen[x.url]&&(seen[x.url]=1)}),rest=(m.servers||[]).filter(function(x){return !st.some(function(y){return y.url===x.url})});
    m.servers=add.concat(rest)}});
-  if(!has&&now>=AUC_START&&now<AUC_END){var m={src:'Matches',srcs:['Matches'],sport:'Cricket',title:'TATA IPL Auction 2027',sub:'TATA IPL Auction 2027',series:'TATA IPL Auction 2027',live:true,t:AUC_START,img:'',servers:st};
+  if(!has&&st.length&&now>=AUC_START&&now<AUC_END){var m={src:'Matches',srcs:['Matches'],sport:'Cricket',title:'TATA IPL Auction 2027',sub:'TATA IPL Auction 2027',series:'TATA IPL Auction 2027',live:true,t:AUC_START,img:'',servers:st};
    m.tm=vsTeams(m.title,m.title+' '+m.sub);l.push(m)}}catch(e){}return l}
 function loadMatches(chW){
  var E2=E,out=[];
@@ -5890,11 +5918,19 @@ var FBL=[
  ['Durand Cup','Durand Cup','Durand',/durand/i,'in','Durand Cup']];
 var FBINTL=/world cup|uefa euro|\beuro 20|nations league|copa am[e\u00e9]rica|asian cup|africa cup|afcon|gold cup|international friendl|friendly|qualif|olympic/i;
 function fbKey(m){var a=[m.title,m.series,m.sub].join(' | ');for(var i=0;i<FBL.length;i++){var e=FBL[i];if(e[0]!=='__h'&&e[3]&&e[3].test(a))return e[0]}
- if(flagsOf(m)||FBINTL.test(a))return 'Intl';return 'Other'}
+ if(flagsOf(m)||FBINTL.test(a))return 'Intl';
+ /* a league the sheet lists that is not built in: create its own category automatically */
+ var raw=String(m.series||m.sub||'').trim();if(!raw&&!/\bvs?\.?\b|\bv\b/i.test(String(m.title||'')))raw=String(m.title||'').trim();
+ var nm=raw.replace(/\b(19|20)\d\d\s*[-\/\u2013]\s*(\d{2,4})\b/g,'').replace(/\b(19|20)\d\d\b/g,'').replace(/\bseason\s*\d*\b/ig,'').replace(/\s*[|\u2022\u00b7,]\s*(match|round|matchday|group|week|leg|final|semi|quarter).*$/i,'').replace(/\s{2,}/g,' ').replace(/^[\s\-:|]+|[\s\-:|]+$/g,'');
+ if(nm.length>=3&&nm.length<=60&&!/^(football|soccer|sports?|live|match(es)?|upcoming|event)$/i.test(nm)){var k='C:'+nm.toLowerCase();
+  if(!fbEntry(k)){var esc2=nm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+');
+   FBL.push([k,nm,nm.length>14?nm.slice(0,13)+'\u2026':nm,new RegExp(esc2,'i'),'',nm])}
+  return k}
+ return 'Other'}
 function fbEntry(k){return FBL.filter(function(e){return e[0]===k})[0]}
 function fbLabel(k){var e=fbEntry(k);return e?e[1]:(k==='Other'?'Other football':k)}
 function fbShort(k){var e=fbEntry(k);return e?e[2]:(k==='Other'?'Other':k)}
-var DDTITLE={international:'Select type',leagues:'Select league',domestic:'Select country',football:'Select league',other:'Select sport'};
+var DDTITLE={international:'Select type',leagues:'Select league',domestic:'Select country',football:'Select category',other:'Select category'};
 function ddShort(t){var v=ddVal(t);if(t==='football')return v?fbLabel(v):'All';if(!v||(t==='other'&&v==='Other Sports'&&false))return 'All';
  if(t==='international')return v==='Women'?'Women\u2019s internationals':'Men\u2019s internationals';
  if(t==='leagues'){var x=LGL.filter(function(y){return y[0]===v})[0];return x?x[1]:v}
@@ -6036,14 +6072,27 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')osClose()});
 addEventListener('resize',osClose);
 function aucBanner(){var U='https://www.iplt20.com/auction/2027',L=[['Overview',''],['Sold','/sold'],['To Be Auctioned','/to-be-auctioned'],['Unsold','/unsold'],['Teams','/teams'],['Videos','/videos']];
  return '<div class="aucb"><div class="aucp"><svg viewBox="0 0 48 64" aria-hidden="true"><circle cx="24" cy="22" r="20" fill="#f5c542"/><rect x="21" y="40" width="6" height="22" rx="3" fill="#b8860b"/><text x="24" y="28" text-anchor="middle" font-size="15" font-weight="800" fill="#2a1a00" font-family="Outfit,sans-serif">BID</text></svg></div><div class="auct"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13l-8.5 8.5a2.1 2.1 0 01-3-3L11 10"/><path d="M16 16l6-6"/><path d="M8 8l6-6"/><path d="M9 7l8 8"/><path d="M21 11l-8-8"/></svg> Auction <em>Corner</em></h2><p>All TATA IPL auction and pre-auction shows in one place. Official live results, sold players and team purses are on the IPL site.</p><div class="aucl">'+L.map(function(x){return '<a href="'+U+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a>'}).join('')+'</div></div></div>'}
+
+function comingSoon(){
+ var t=tab,v=ddVal(t),name=({cricket:'Cricket',football:'Football',other:'Other Sports',international:'Cricket Internationals',leagues:'Cricket Leagues',domestic:'Cricket Domestic',fancode:'FanCode',willow:'Willow',sony:'Sony LIV'})[t]||'This section',wp='',cc='',ic=t==='football'?'football':(t==='cricket'||t==='international'||t==='leagues'||t==='domestic')?'cricket':'other';
+ var ICN={
+  cricket:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><circle cx="32" cy="32" r="26"/><path d="M14 18c10 8 10 20 0 28M50 18c-10 8-10 20 0 28" stroke-width="3"/></svg>',
+  football:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><circle cx="32" cy="32" r="26"/><polygon points="32,20 43,28 39,41 25,41 21,28" fill="currentColor"/><path d="M32 20V8M43 28l11-4M39 41l7 9M25 41l-7 9M21 28L10 24"/></svg>',
+  other:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10h24v14a12 12 0 01-24 0zM20 15h-9c0 9 5 13 11 13M44 15h9c0 9-5 13-11 13M32 36v11M22 54h20M26 47h12"/></svg>'};
+ if(t==='football'&&v){var e=fbEntry(v);name=e?e[1]:fbLabel(v);wp=(e&&e[5])||'';cc=(e&&e[4])||''}
+ else if(t==='leagues'&&v){var x=LGL.filter(function(y){return y[0]===v})[0];if(x){name=x[1];wp=x[0];cc=x[3]}}
+ else if(t==='domestic'&&v){name=v==='Other'?'Other / local leagues':v+' domestic cricket';cc=DOMFLAG[v]||''}
+ else if(t==='international'&&v)name=(v==='Women'?'Women\u2019s':'Men\u2019s')+' internationals';
+ else if(t==='other'&&v&&v!=='Other Sports')name=v;
+ return '<section class="cs"><div class="csl">'+(wp?'<img data-wp="'+esc(wp)+'" alt="" hidden referrerpolicy="no-referrer">':'')+'<span class="csf">'+ICN[ic]+'</span></div><h3>'+esc(name)+flagHtml(cc)+'</h3><span class="csb">Coming soon</span><p>Matches will appear here as soon as they are scheduled.</p></section>'}
 function draw0(){
  document.body.classList.toggle('auc',tab==='auction');document.body.classList.toggle('tvt',tab==='tv');drawNav();document.body.classList.toggle('home',tab==='home');var f=M.filter(TABS[tab]||TABS.home),h='';
  if(tab==='alltv'){$('#hero').style.display='none';document.body.classList.add('nh');$('#main').innerHTML='<section><div class="hd"><h3>All <em>IPTV Channels</em></h3><input id="aq" placeholder="Search channel or country" value="'+esc(ATQ)+'"><span class="chip" id="ac"></span></div><div class="row wrap" id="atl"><div class="msg">Loading channels…</div></div></section>';loadAtv().then(fillAtv);return}
  if(tab==='news'){$('#hero').style.display='none';document.body.classList.add('nh');drawNews();return}
  if(tab==='tv'){$('#hero').style.display='none';document.body.classList.add('nh');$('#main').innerHTML=CH.length?tvSec():'<div class="msg">No channels available right now.</div>';return}
  hero(f);
- h+=tab==='home'?homeRails(f):tab==='other'?(f.length?seriesSecs(f):'<div class="msg">No '+esc(OSP&&OSP!=='Other Sports'?OSP:'sports')+' matches right now.</div>'):tab==='auction'?aucBanner()+(f.length?seriesSecs(f):'<div class="msg">No auction shows are listed right now. Check back soon.</div>'):seriesSecs(f);
- $('#main').innerHTML=h||(tab==='live'?'<div class="msg">No live matches right now. Upcoming matches are in the Cricket, Football, FanCode, Willow and Sony LIV tabs.</div>':'<div class="msg">No matches in this section yet. Check back soon.</div>');ddBar()}
+ h+=tab==='home'?homeRails(f):tab==='other'?(f.length?seriesSecs(f):comingSoon()):tab==='auction'?aucBanner()+(f.length?seriesSecs(f):'<div class="msg">No auction shows are listed right now. Check back soon.</div>'):seriesSecs(f);
+ $('#main').innerHTML=h||(tab==='live'?'<div class="msg">No live matches right now. Upcoming matches are in the Cricket, Football, FanCode, Willow and Sony LIV tabs.</div>':comingSoon());ddBar()}
 
 function sportCards(f){var now=Date.now(),IC={
  cricket:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><circle cx="32" cy="32" r="26"/><path d="M14 18c10 8 10 20 0 28M50 18c-10 8-10 20 0 28" stroke-width="3"/></svg>',
@@ -6055,8 +6104,8 @@ function sportCards(f){var now=Date.now(),IC={
  up=function(sp){return f.filter(function(m){return m.sport===sp&&(m.live||m.t>now||!m.t)})},
  lv=f.filter(function(m){return m.live}).length;
  if(lv)h+='<button class="spc" data-go="live" style="--a:#d4364b;--b:#3b0f18">'+IC.live+'<b>Live Now</b><span><i class="ld"></i>'+lv+' live</span></button>';
- def.forEach(function(d){var a=up(d[2]),l=a.filter(function(m){return m.live}).length;if(!a.length)return;
-  h+='<button class="spc" data-go="'+d[0]+'" style="--a:'+d[3]+';--b:'+d[4]+'">'+IC[d[0]]+'<b>'+d[1]+'</b><span>'+(l?'<i class="ld"></i>'+l+' live &middot; ':'')+cnt(a)+'</span></button>'});
+ def.forEach(function(d){var a=up(d[2]),l=a.filter(function(m){return m.live}).length;
+  h+='<button class="spc" data-go="'+d[0]+'" style="--a:'+d[3]+';--b:'+d[4]+'">'+IC[d[0]]+'<b>'+d[1]+'</b><span>'+(l?'<i class="ld"></i>'+l+' live &middot; ':'')+(a.length?cnt(a):'Coming soon')+'</span></button>'});
  if(CH.length)h+='<button class="spc" data-go="tv" style="--a:#7a3fd0;--b:#1a0f3b">'+IC.tv+'<b>'+(window.SXTV||'KHEL TV+')+'</b><span>'+CH.length+' channels</span></button>';
  return h?sec('Browse by <em>Sport</em>',h,0):''}
 function homeRails(f){var now=Date.now(),h='',rk=function(a){return a.map(function(m,i){return {m:m,i:i}}).sort(function(x,y){return (indRank(y.m)-indRank(x.m))||(x.i-y.i)}).map(function(o){return o.m})},
@@ -6093,7 +6142,7 @@ function loadAtv(){if(ATV)return Promise.resolve();return fetch(E.IPTV_PLAYLIST)
  else if(cur&&/^https:/.test(l)){cur.servers=[{url:l.trim()}];o.push(cur);cur=null}else if(l&&l[0]!=='#')cur=null});ATV=o}).catch(function(){ATV=[]})}
 function fillAtv(){var el=$('#atl');if(!el)return;var q=ATQ.toLowerCase().trim();AV=(ATV||[]).filter(function(c){return !q||(c.name+' '+c.group).toLowerCase().indexOf(q)>-1});
  $('#ac').textContent=AV.length+' channels';el.innerHTML=AV.length?AV.slice(0,150).map(function(c,i){return chCard(c,i,'v')}).join(''):'<div class="msg">No channels found. Try another name or country.</div>'}
-function hero(f){var el=$('#hero'),l=f.filter(function(m){return m.live||m.t>Date.now()}).map(function(m,i){return {m:m,i:i}}).sort(function(a,b){return ((b.m.live?1:0)-(a.m.live?1:0))||(indRank(b.m)-indRank(a.m))||(a.i-b.i)}).map(function(o){return o.m}).slice(0,8);
+function hero(f){var el=$('#hero'),l=f.filter(function(m){return m.live||m.t>Date.now()||!m.t}).map(function(m,i){return {m:m,i:i}}).sort(function(a,b){return ((b.m.live?1:0)-(a.m.live?1:0))||(indRank(b.m)-indRank(a.m))||(a.i-b.i)}).map(function(o){return o.m}).slice(0,8);
  if(!l.length){el.style.display='none';document.body.classList.add('nh');return}el.style.display='';document.body.classList.remove('nh');clearInterval(ht);
  el.innerHTML='<div class="hv"><div class="trk">'+l.map(function(m,i){var ok=m.live&&m.servers.length,s=String(m.series||m.sub||''),q=qual(s)||(m.tm&&m.tm[0]&&m.tm[0][0]?qual(m.tm[0][0]):''),wp=leagueTitle(s,q,m.sport)||(m.sport==='Cricket'&&m.tm&&m.tm[0]&&m.tm[0][0]&&m.tm[1]&&m.tm[1][0]?boardLogo(s,[nrm(m.tm[0][0]),nrm(m.tm[1][0])]):''),
    lg=wp?'<img class="hl" data-wp="'+esc(wp)+'" alt="" hidden referrerpolicy="no-referrer">':'',
